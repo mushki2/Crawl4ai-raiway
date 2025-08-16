@@ -1,1 +1,19 @@
-
+{
+  "build": {
+    "builder": "DOCKER"
+  },
+  "deploy": {
+    "numReplicas": 1,
+    "restartPolicyType": "ON_FAILURE"
+  },
+  "service": {
+    "name": "crawler4ai",
+    "envVars": {
+      "PORT": "11235",
+      "HF_TOKEN": {
+        "fromServiceVar": "HF_TOKEN"
+      }
+    },
+    "image": "ghcr.io/crawler4ai/crawler4ai:latest"
+  }
+}
